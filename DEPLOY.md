@@ -5,10 +5,10 @@ Arquitetura: o site (React) é estático na Netlify; a API Express roda como **N
 
 ## 0. Projeto Supabase separado (importante)
 
-O projeto `dqlztutrytufvfijepgw` já é usado pelo **Minhas-Terapias**, e os dois apps têm uma tabela `users` com colunas
+O projeto `REF` já é usado pelo **Minhas-Terapias**, e os dois apps têm uma tabela `users` com colunas
 diferentes. Rodar o `drizzle-kit push --force` do Festas nele **alteraria ou apagaria dados** do Minhas-Terapias.
 Crie um segundo projeto no Supabase (o plano gratuito permite 2) só para o Festas-Personalizados e use os dados dele
-nos passos abaixo (troque `dqlztutrytufvfijepgw` pelo ref do novo projeto). O modelo das variáveis está em `.env.netlify`.
+nos passos abaixo (troque `REF` pelo ref do novo projeto). O modelo das variáveis está em `.env.netlify`.
 
 ## 1. Supabase
 
@@ -17,13 +17,13 @@ nos passos abaixo (troque `dqlztutrytufvfijepgw` pelo ref do novo projeto). O mo
 2. Em **Connect → Connection pooler**, copie a string do **Session pooler** (porta 5432) ou **Transaction pooler** (porta 6543):
 
    ```
-   postgresql://postgres.dqlztutrytufvfijepgw:[SENHA]@aws-0-[REGIAO].pooler.supabase.com:6543/postgres
+   postgresql://postgres.REF:[SENHA]@aws-0-[REGIAO].pooler.supabase.com:6543/postgres
    ```
 
-   Não use a "Direct connection" (`db.dqlztutrytufvfijepgw.supabase.co`): ela só responde por IPv6, e a Netlify
+   Não use a "Direct connection" (`db.REF.supabase.co`): ela só responde por IPv6, e a Netlify
    (AWS Lambda) e muitas redes domésticas só têm IPv4. Se a senha tiver caracteres especiais (`! @ # / :`),
    codifique-os na URL (`!` → `%21`, `@` → `%40`).
-3. Em **Project Settings → API**, anote a **Project URL** (`https://dqlztutrytufvfijepgw.supabase.co`) e a
+3. Em **Project Settings → API**, anote a **Project URL** (`https://REF.supabase.co`) e a
    chave **service_role** (secreta, só no servidor).
 
 ## 2. Criar as tabelas no Supabase (uma vez, do seu computador)
@@ -31,7 +31,7 @@ nos passos abaixo (troque `dqlztutrytufvfijepgw` pelo ref do novo projeto). O mo
 Passe a URL só naquela janela do PowerShell, sem gravá-la em arquivo:
 
 ```powershell
-$env:DATABASE_URL = "postgresql://postgres.dqlztutrytufvfijepgw:SENHA@aws-0-REGIAO.pooler.supabase.com:5432/postgres"
+$env:DATABASE_URL = "postgresql://postgres.REF:SENHA@aws-0-REGIAO.pooler.supabase.com:5432/postgres"
 cd api
 node ./node_modules/drizzle-kit/bin.cjs push --force
 npx tsx src/seed.ts        # cria as ocasiões
@@ -51,7 +51,7 @@ Rode esses comandos direto, não via `pnpm db:push`, que carrega o `.env` local.
    | --- | --- |
    | `DATABASE_URL` | string do pooler do Supabase (passo 1) |
    | `JWT_SECRET` | texto longo e aleatório (obrigatório; sem ele a API não sobe) |
-   | `SUPABASE_URL` | `https://dqlztutrytufvfijepgw.supabase.co` |
+   | `SUPABASE_URL` | `https://REF.supabase.co` |
    | `SUPABASE_SERVICE_ROLE_KEY` | chave `service_role` |
    | `BUSINESS_NAME`, `WHATSAPP_NUMBER`, `INSTAGRAM_USER` | como no `.env.example` |
 

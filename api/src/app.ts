@@ -1,7 +1,6 @@
 import cors from "cors";
 import express, { type NextFunction, type Request, type Response } from "express";
 import { ZodError } from "zod";
-import { pool } from "./db/index.js";
 import { requireAuth } from "./lib/auth.js";
 import { authRouter } from "./routes/auth.js";
 import { basicsRouter } from "./routes/basics.js";
@@ -21,17 +20,6 @@ app.use(express.json({ limit: "1mb" }));
 
 app.get("/api/healthz", (_req, res) => {
   res.json({ ok: true });
-});
-
-// Diagnóstico de conexão com o banco (não expõe senha nem URL, só o código e a mensagem do erro).
-app.get("/api/healthz/db", async (_req, res) => {
-  try {
-    const r = await pool.query("select count(*)::int as tabelas from information_schema.tables where table_schema = 'public'");
-    res.json({ ok: true, tabelas: r.rows[0].tabelas });
-  } catch (e) {
-    const err = e as { code?: string; message?: string };
-    res.status(500).json({ ok: false, code: err.code ?? null, message: String(err.message ?? e).slice(0, 160) });
-  }
 });
 
 app.use("/api", authRouter);

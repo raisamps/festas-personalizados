@@ -1,0 +1,14 @@
+import { createRequire } from "node:module";
+const require = createRequire(new URL("../../api/package.json", import.meta.url));
+const pg = require("pg");
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const tarefas = await pool.query("select id, title from calendar_events order by id");
+console.log("tarefas no calendário:", tarefas.rows);
+const exemplos = ["Levar filhos à escola", "Produzir pedido de cadernos", "Postar no Instagram", "Comprar insumos"];
+const del = await pool.query("delete from calendar_events where title = any($1) or title like 'TESTE%' returning title", [exemplos]);
+console.log("removidas:", del.rows.map((r) => r.title));
+const cop = await pool.query("delete from products where name like '% (cópia)' returning name");
+console.log("cópias de produto removidas:", cop.rows.length);
+const rest = await pool.query("select count(*)::int n from calendar_events");
+console.log("tarefas restantes:", rest.rows[0].n);
+await pool.end();

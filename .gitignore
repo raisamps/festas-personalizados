@@ -1,0 +1,11 @@
+node_modules
+dist
+dados
+logs
+.env
+*.log
+*.tsbuildinfo
+.env.*
+!.env.example
+tools/fotos
+.netlify

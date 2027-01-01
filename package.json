@@ -1,0 +1,17 @@
+{
+  "name": "festas-personalizados",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev:api": "pnpm --filter @festas/api run dev",
+    "dev:web": "pnpm --filter @festas/web run dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "db:push": "pnpm --filter @festas/api run db:push",
+    "db:seed": "pnpm --filter @festas/api run db:seed"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.2"
+  }
+}

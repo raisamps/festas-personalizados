@@ -1,0 +1,24 @@
+[build]
+  base = "."
+  command = "pnpm install --ignore-scripts && pnpm --filter @festas/web run build"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "api/functions"
+  node_bundler = "esbuild"
+
+# API (Express) roda como Netlify Function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+  force = true
+
+# SPA: qualquer outra rota abre o React (inclui /loja).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

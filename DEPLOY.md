@@ -56,6 +56,9 @@ Rode esses comandos direto, não via `pnpm db:push`, que carrega o `.env` local.
    | `BUSINESS_NAME`, `WHATSAPP_NUMBER`, `INSTAGRAM_USER` | como no `.env.example` |
 
 4. Faça o deploy. No primeiro acesso, crie o seu login.
+5. **Mudou alguma variável? Faça um novo deploy.** A function continua com os valores do deploy em que foi publicada.
+   Sintoma típico: o site abre, `/api/healthz` responde, mas `/api/auth/status` dá erro 500 e o log da function mostra
+   `ENOTFOUND` com o endereço antigo do banco.
 
 ## Observações
 

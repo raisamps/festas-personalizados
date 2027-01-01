@@ -1,7 +1,7 @@
 # Publicar no Netlify + Supabase
 
 Arquitetura: o site (React) é estático na Netlify; a API Express roda como **Netlify Function**
-(`api/functions/api.ts`, rota `/api/*`); o banco é o Postgres do **Supabase**; as fotos vão para o **Supabase Storage**.
+(`api/functions/server.ts`, rota `/api/*`); o banco é o Postgres do **Supabase**; as fotos vão para o **Supabase Storage**.
 
 ## 0. Projeto Supabase separado (importante)
 
